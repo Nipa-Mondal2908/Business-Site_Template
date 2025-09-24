@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme Digital — Premium Business Website</title>
+    <meta
+      name="description"
+      content="Acme Digital — Professional business website template. Services: Web Development, UI/UX, SaaS Landing, Brand Strategy."
+    />
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap 5 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f6f9fc;
+        --card: #ffffff;
+        --muted: #6b7280;
+        --accent: #0066ff;
+        --accent-2: #7c3aed;
+        --glass: rgba(255, 255, 255, 0.6);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto,
+          "Helvetica Neue", Arial;
+        background: var(--bg);
+        color: #0f1724;
+        margin: 0;
+      }
+      a {
+        text-decoration: none;
+      }
+
+      /* NAV */
+      .navbar {
+        padding: 1rem 0;
+      }
+      .nav-brand {
+        font-weight: 700;
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* HERO */
+      .hero {
+        background: linear-gradient(
+          90deg,
+          rgba(124, 58, 237, 0.05),
+          rgba(0, 102, 255, 0.03)
+        );
+        padding: 5rem 0;
+      }
+      .hero .eyebrow {
+        display: inline-block;
+        padding: 0.35rem 0.75rem;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 1rem;
+      }
+      .hero h1 {
+        font-size: 2.25rem;
+        margin: 0.25rem 0;
+      }
+      .hero p.lead {
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .hero-cta .btn {
+        border-radius: 10px;
+        padding: 0.6rem 1rem;
+      }
+
+      /* FEATURES */
+      .features .card {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 8px 30px rgba(15, 23, 36, 0.06);
+      }
+
+      /* SERVICES */
+      .service-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 102, 255, 0.12),
+          rgba(124, 58, 237, 0.08)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: var(--accent);
+      }
+
+      /* CASE STUDIES */
+      .case-card {
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 8px 30px rgba(15, 23, 36, 0.06);
+      }
+      .case-img {
+        height: 220px;
+        object-fit: cover;
+      }
+
+      /* PRICING */
+      .price-card {
+        border-radius: 12px;
+        padding: 1.5rem;
+        border: 1px solid rgba(15, 23, 36, 0.04);
+        background: var(--card);
+        transition: transform 0.2s;
+      }
+      .price-card:hover {
+        transform: translateY(-6px);
+      }
+
+      /* TESTIMONIALS */
+      .quote {
+        font-size: 1.05rem;
+        color: var(--muted);
+      }
+
+      /* TEAM */
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+
+      /* CONTACT */
+      .contact-card {
+        border-radius: 12px;
+        background: linear-gradient(90deg, #fff, #fbfdff);
+        padding: 1.25rem;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.06);
+      }
+
+      footer {
+        padding: 2.5rem 0;
+        color: var(--muted);
+      }
+
+      /* RESPONSIVE tweaks */
+      @media (min-width: 992px) {
+        .hero h1 {
+          font-size: 3rem;
+        }
+      }
+
+      /* small animations */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(12px);
+        animation: fadeUp 0.6s forwards;
+      }
+      .delay-1 {
+        animation-delay: 0.08s;
+      }
+      .delay-2 {
+        animation-delay: 0.16s;
+      }
+      .delay-3 {
+        animation-delay: 0.24s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-transparent">
+      <div class="container">
+        <a class="navbar-brand nav-brand" href="#"
+          >Acme <span style="color: var(--accent)">Digital</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navmenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#services">Services</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#work">Work</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#pricing">Pricing</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-3 d-none d-lg-block">
+              <a class="btn btn-primary" href="#contact">Get started</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <span class="eyebrow">Trusted by startups & agencies</span>
+            <h1 class="mt-3">
+              We build beautiful digital products that convert.
+            </h1>
+            <p class="lead mt-3">
+              Acme Digital crafts fast, accessible and SEO-friendly websites —
+              perfect for startups, SaaS, and agencies. Launch faster with
+              ready-to-use templates and professional development support.
+            </p>
+
+            <div class="hero-cta d-flex gap-3 mt-4">
+              <a href="#contact" class="btn btn-primary btn-lg">Get a Quote</a>
+              <a href="#work" class="btn btn-outline-secondary btn-lg"
+                >See Case Studies</a
+              >
+            </div>
+
+            <div class="d-flex gap-3 align-items-center mt-4 features">
+              <div class="card p-3" style="width: auto">
+                <div class="small text-muted">Avg. project time</div>
+                <div class="fw-bold">2–4 weeks</div>
+              </div>
+              <div class="card p-3" style="width: auto">
+                <div class="small text-muted">Satisfaction</div>
+                <div class="fw-bold">98%+</div>
+              </div>
+              <div class="card p-3" style="width: auto">
+                <div class="small text-muted">Tech</div>
+                <div class="fw-bold">HTML · CSS · React</div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <div class="card shadow-sm p-3">
+              <img
+                src="https://images.unsplash.com/photo-1520333789090-1afc82db536a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc"
+                alt="office"
+                style="
+                  width: 100%;
+                  border-radius: 8px;
+                  object-fit: cover;
+                  height: 320px;
+                "
+              />
+              <div
+                class="mt-3 d-flex justify-content-between align-items-center"
+              >
+                <div>
+                  <div class="small text-muted">Featured project</div>
+                  <div class="fw-bold">SaaS Landing — Velocity</div>
+                </div>
+                <a href="#work" class="btn btn-outline-primary">View</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-5">
+      <div class="container">
+        <h3 class="mb-4">Services</h3>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="d-flex gap-3 p-4 service-card fade-up delay-1">
+              <div class="service-icon"><i class="bi bi-code-slash"></i></div>
+              <div>
+                <h5>Web Development</h5>
+                <p class="muted small">
+                  Static & dynamic websites using modern tooling with
+                  performance-first approach.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-3 p-4 service-card fade-up delay-2">
+              <div class="service-icon"><i class="bi bi-display"></i></div>
+              <div>
+                <h5>UI/UX Design</h5>
+                <p class="muted small">
+                  Design systems, prototypes and polished UI kits ready for
+                  marketplaces.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="d-flex gap-3 p-4 service-card fade-up delay-3">
+              <div class="service-icon"><i class="bi bi-gear-fill"></i></div>
+              <div>
+                <h5>Brand & Strategy</h5>
+                <p class="muted small">
+                  Brand identity, product positioning and conversion-focused
+                  copy.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section id="work" class="py-5 bg-white">
+      <div class="container">
+        <h3 class="mb-4">Case Studies</h3>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="case-card">
+              <img
+                class="case-img"
+                src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=def"
+                alt="case"
+              />
+              <div class="p-3">
+                <h5>Startup Landing</h5>
+                <p class="muted small">
+                  High-converting landing page for a fintech startup.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Live demo</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="case-card">
+              <img
+                class="case-img"
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=ghi"
+                alt="case"
+              />
+              <div class="p-3">
+                <h5>Agency Website</h5>
+                <p class="muted small">
+                  A multi-page corporate website for a digital agency.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Live demo</a>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="case-card">
+              <img
+                class="case-img"
+                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=abc"
+                alt="case"
+              />
+              <div class="p-3">
+                <h5>Portfolio Kit</h5>
+                <p class="muted small">
+                  A modular portfolio system for designers & freelancers.
+                </p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Live demo</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-5">
+      <div class="container">
+        <h3 class="mb-4">Pricing</h3>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="price-card text-center">
+              <div class="small muted mb-2">Starter</div>
+              <h4 class="fw-bold">$499</h4>
+              <p class="muted small">
+                Landing page or single-page site. 1 revision.
+              </p>
+              <ul class="text-start small muted">
+                <li>Responsive design</li>
+                <li>SEO basics</li>
+                <li>1-week delivery</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline-primary mt-3">Order</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div
+              class="price-card text-center border-primary"
+              style="box-shadow: 0 12px 40px rgba(0, 102, 255, 0.08)"
+            >
+              <div class="small muted mb-2">Popular</div>
+              <h4 class="fw-bold">$999</h4>
+              <p class="muted small">Multi-page business site. 3 revisions.</p>
+              <ul class="text-start small muted">
+                <li>Design + Development</li>
+                <li>Performance optimization</li>
+                <li>2-week delivery</li>
+              </ul>
+              <a href="#contact" class="btn btn-primary mt-3">Order</a>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="price-card text-center">
+              <div class="small muted mb-2">Enterprise</div>
+              <h4 class="fw-bold">Custom</h4>
+              <p class="muted small">Custom projects with dedicated support.</p>
+              <ul class="text-start small muted">
+                <li>Full product design</li>
+                <li>Team collaboration</li>
+                <li>Dedicated support</li>
+              </ul>
+              <a href="#contact" class="btn btn-outline-primary mt-3"
+                >Contact</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-5 bg-white">
+      <div class="container">
+        <h3 class="mb-4">What clients say</h3>
+        <div class="row g-3">
+          <div class="col-md-4">
+            <div class="card p-3">
+              <div class="quote">
+                “Acme Digital launched our product site in 10 days — conversions
+                increased 38% the first month.”
+              </div>
+              <div class="d-flex align-items-center gap-3 mt-3">
+                <img
+                  src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=xyz"
+                  alt="client"
+                  class="avatar"
+                />
+                <div>
+                  <div class="fw-bold">Maya Johnson</div>
+                  <div class="small muted">CEO, Finly</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3">
+              <div class="quote">
+                “Their designs are pixel-perfect and the delivery was faster
+                than expected.”
+              </div>
+              <div class="d-flex align-items-center gap-3 mt-3">
+                <img
+                  src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=uvw"
+                  alt="client"
+                  class="avatar"
+                />
+                <div>
+                  <div class="fw-bold">Liam Carter</div>
+                  <div class="small muted">Founder, Studio Q</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3">
+              <div class="quote">
+                “Highly recommended — great communication and quality.”
+              </div>
+              <div class="d-flex align-items-center gap-3 mt-3">
+                <img
+                  src="https://images.unsplash.com/photo-1545996124-1b2b1a1b2b2a?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=rst"
+                  alt="client"
+                  class="avatar"
+                />
+                <div>
+                  <div class="fw-bold">Sofia Reed</div>
+                  <div class="small muted">Product Manager</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="py-5">
+      <div class="container">
+        <h3 class="mb-4">Meet the Team</h3>
+        <div class="row g-3">
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center p-3">
+              <img
+                src="https://images.unsplash.com/photo-1545996124-1b2b1a1b2b2a?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=rst"
+                class="avatar mb-2"
+                alt="member"
+              />
+              <div class="fw-bold">Sayan Biswas</div>
+              <div class="small muted">Founder & Lead Dev</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center p-3">
+              <img
+                src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=xyz"
+                class="avatar mb-2"
+                alt="member"
+              />
+              <div class="fw-bold">Ayesha Rahman</div>
+              <div class="small muted">Product Designer</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center p-3">
+              <img
+                src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=uvw"
+                class="avatar mb-2"
+                alt="member"
+              />
+              <div class="fw-bold">Rafiq Hasan</div>
+              <div class="small muted">Frontend Engineer</div>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="text-center p-3">
+              <img
+                src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=400&auto=format&fit=crop&ixlib=rb-4.0.3&s=klm"
+                class="avatar mb-2"
+                alt="member"
+              />
+              <div class="fw-bold">Nadia Chowdhury</div>
+              <div class="small muted">Marketing</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-5">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <h3>Contact</h3>
+            <p class="muted">
+              Ready to collaborate? Send me a message and I will get back within
+              24 hours. (Replace this with your response time)
+            </p>
+
+            <form id="contactForm" class="mt-3">
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <input
+                    class="form-control bg-transparent text-white border-1"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <input
+                    class="form-control bg-transparent text-white border-1"
+                    placeholder="Email"
+                    type="email"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <textarea
+                    class="form-control bg-transparent text-white"
+                    placeholder="Message"
+                    rows="4"
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="mt-3">
+                <button class="btn btn-primary">Send Message</button>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <div class="contact-card p-4">
+              <h5 class="mb-2">Let's connect</h5>
+              <p class="small muted">
+                Email: <a href="mailto:your@email.com">your@email.com</a>
+              </p>
+              <p class="small muted">
+                GitHub: <a href="#">github.com/yourname</a>
+              </p>
+              <div class="mt-3">
+                <a class="btn btn-outline-dark btn-sm" href="#">Download CV</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container text-center">
+        <div class="row align-items-center">
+          <div class="col-md-6 text-md-start mb-3 mb-md-0">
+            <strong>Acme Digital</strong> · Building web products since 2018
+          </div>
+          <div class="col-md-6 text-md-end">
+            <small>© 2025 Acme Digital — All rights reserved</small>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // small animation trigger
+      document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll(".fade-up").forEach(function (el, i) {
+          el.style.animationDelay = i * 0.08 + "s";
+        });
+      });
+    </script>
+  </body>
+</html>
